@@ -126,3 +126,21 @@ If the app runs out of memory on the free tier, TensorFlow is the likely cause (
 ## Credits
 
 Data: Bock, R.K. et al. (2004), *Methods for multidimensional event classification: a case study using images from a Cherenkov gamma-ray telescope*, Nucl. Instr. Meth. A 516, 511-528.
+
+## Reproducibility
+
+This project classifies gamma-ray and hadron
+events using machine learning.
+
+### How to Run
+
+1. Clone this repository.
+2. Install the required Python dependencies.
+3. Run the classification notebook.
+4. Compare model performance and evaluation metrics.
+
+### Future Improvements
+
+- Improve model generalization.
+- Experiment with hyperparameter tuning.
+- Compare additional classification algorithms.
