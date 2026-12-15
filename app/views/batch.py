@@ -1,6 +1,7 @@
 import pandas as pd
 import streamlit as st
 
+from src.batch_features import batch_features
 from src.config import FEATURES, TARGET
 from src.inference import predict as run_predict
 from utils import best_model_name, get_model, get_scaler, load_dataset, load_metadata, model_names
@@ -33,10 +34,9 @@ def render():
     if missing:
         st.error(f"Missing required column(s): {', '.join(missing)}")
         return
-    X = df[FEATURES].apply(pd.to_numeric, errors="coerce")
-    bad = X.isna().any(axis=1)
+    X, bad = batch_features(df)
     if bad.any():
-        st.warning(f"{int(bad.sum())} row(s) have missing or non-numeric values and were skipped "
+        st.warning(f"{int(bad.sum())} row(s) have missing, non-numeric, or infinite values and were skipped "
                    f"(first rows: {list(df.index[bad][:5] + 2)} in the file).")
     ok = X[~bad]
     if ok.empty:
