@@ -4,6 +4,12 @@ Classify events from a ground-based Cherenkov gamma-ray telescope as **gamma** (
 
 **Live demo:** _<add Streamlit Community Cloud URL here>_
 
+**Running app preview**
+
+![MAGIC classifier Predict screen with the Random Forest probability gauge and four-model comparison](docs/screenshots/magic-linkedin.png)
+
+*Captured from a local Streamlit run using an example from the UCI MAGIC dataset. This is an app screenshot, not a hosted demo.*
+
 ## Problem
 
 When a high-energy gamma ray hits the atmosphere it triggers a particle shower that emits Cherenkov light, which the MAGIC telescope photographs. Cosmic-ray **hadrons** produce similar-looking showers and vastly outnumber gammas, but only gamma events point back to their astronomical source. Given 10 numeric shower-image (Hillas) parameters, the task is to classify each event as gamma or hadron, a first step in every gamma-ray analysis.
